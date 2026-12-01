@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <link rel="icon" href="data:,">
+  <title>Encuesta Santa Cruz</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Santa Cruz">
+        <span class="brand-mark">SC</span>
+        <span>Distribuciones <b>Santa Cruz</b></span>
+      </a>
+      <span class="privacy-note"><span class="lock">●</span> Tus contactos no se guardan</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span></span> ENCUESTA DE SATISFACCIÓN</div>
+      <h1>Conecta con tus clientes.</h1>
+      <p>Prepara tus destinatarios y abre cada chat de WhatsApp para compartir la encuesta.</p>
+    </section>
+
+    <section class="workspace" aria-label="Preparar envío">
+      <div class="compose-column">
+        <section class="panel recipient-panel">
+          <div class="section-heading">
+            <div class="step">01</div>
+            <div><h2>Destinatarios</h2><p>Un contacto por línea · teléfono y/o correo</p></div>
+          </div>
+          <textarea id="recipients" rows="5" placeholder="Ejemplo:
+María López, +52 55 1234 5678, maria@ejemplo.com
++52 81 9876 5432
+ana@ejemplo.com" spellcheck="false"></textarea>
+          <div class="field-foot"><span id="list-hint">Formato: Nombre, teléfono, correo (ambos opcionales)</span><button id="prepare" class="text-button">Preparar lista <span>→</span></button></div>
+          <div id="list-error" class="error-message" role="alert" hidden></div>
+        </section>
+
+        <section class="panel message-panel">
+          <div class="section-heading">
+            <div class="step">02</div>
+            <div><h2>Mensaje</h2><p>Texto que se prepara para ambos canales</p></div>
+          </div>
+          <textarea id="message" rows="6">¡Hola!
+
+En Distribuciones Santa Cruz queremos conocer su experiencia con nuestro servicio de entrega.
+
+Nos gustaría contar con su opinión a través de una breve encuesta. Sus comentarios nos ayudarán a identificar oportunidades de mejora y seguir brindándoles un mejor servicio.
+
+¡Gracias por su confianza y por ayudarnos a mejorar!</textarea>
+          <div class="field-foot"><span>Se abrirá con el mensaje listo para revisar</span><span id="char-count">0 caracteres</span></div>
+        </section>
+      </div>
+
+      <aside class="panel flyer-panel">
+        <div class="section-heading flyer-heading">
+          <div class="step">03</div>
+          <div><h2>Imagen de encuesta</h2><p>Lista para adjuntar en WhatsApp</p></div>
+        </div>
+        <div class="flyer-frame"><img src="encuesta-satisfaccion.png" alt="Volante de Distribuciones Santa Cruz para evaluar el servicio de entrega mediante un código QR"></div>
+        <a class="download-button" href="encuesta-satisfaccion.png" download="encuesta-satisfaccion.png"><span class="download-icon">↓</span> Descargar imagen <span class="file-type">PNG</span></a>
+      </aside>
+    </section>
+
+    <section id="queue-section" class="queue-section" hidden>
+      <div class="queue-header">
+        <div><div class="eyebrow"><span></span> LISTA DE ENVÍO</div><h2 id="queue-title">Destinatarios</h2></div>
+        <button id="clear-queue" class="text-button">Vaciar lista</button>
+      </div>
+      <div class="attach-reminder"><span class="reminder-icon">↗</span><span><b>En móviles compatibles, WhatsApp + imagen comparte el volante y el texto.</b> Elige WhatsApp y después el destinatario. En otros navegadores se abrirá el chat para adjuntar la imagen manualmente.</span></div>
+      <div id="share-notice" class="share-notice" role="status" hidden></div>
+      <div id="queue-list" class="queue-list"></div>
+    </section>
+
+    <footer class="app-footer"><span class="whatsapp-dot">✦</span> WhatsApp o correo se abrirán con el mensaje listo; confirma el envío desde tu aplicación.</footer>
+  </main>
+</body>
+</html>
